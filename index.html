@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KYC reconciliation</title>
+<link rel="stylesheet" href="style.css?v=dc7a0aa69fe1">
+<script defer src="xlsx.full.min.js"></script>
+
+<script defer src="kyc.min.js?v=8cbe01c2106f"></script>
+</head>
+<body>
+<header><div class="wrap flex"><strong>Operations <span>/</span> KYC</strong><small id="today"></small></div></header>
+<main class="wrap">
+<div class="flex intro"><h1>KYC reconciliation</h1><button id="reset" class="outline">Clear all</button></div>
+<p>Match open trades with a blank buyer account to the KYC register.</p>
+<div class="inputs">
+<section>
+<h2><span>01</span>Trade sheet</h2>
+<label for="trade">Paste from A1 through at least column U, including headers.</label>
+<textarea id="trade" autocomplete="off" spellcheck="false" placeholder="Click here and press Ctrl+V"></textarea>
+<p id="tradeStatus" role="status">Waiting for trade rows</p>
+</section>
+<section>
+<h2><span>02</span>KYC register</h2>
+<label for="kyc">Paste from A1 through at least column I, including headers.</label>
+<div id="drop">
+<textarea id="kyc" autocomplete="off" spellcheck="false" placeholder="Click here and press Ctrl+V"></textarea>
+<div class="upload">Or drop an .xlsx or .xls file here or <button id="browse">browse</button></div>
+<input hidden type="file" accept=".xls,.xlsx" id="file">
+</div>
+<label id="choose" hidden>Worksheet <select id="sheet"></select></label>
+<p id="kycStatus" role="status">Waiting for KYC rows</p>
+</section>
+</div>
+<div class="flex output"><h2>Reports</h2><p id="summary" role="status">Reports appear automatically when both inputs are ready.</p></div>
+<div id="reports"></div>
+<template id="card">
+<section>
+<div class="flex"><div><small></small><h3></h3></div>
+<div class="actions"><button class="outline copy" disabled>Copy rows</button><button class="save" disabled>Download .xlsx</button></div></div>
+<p class="description"></p>
+<p role="status"></p>
+<div class="preview" hidden><div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+<div class="flex pages"><span></span><div><button class="outline prev">Previous</button> <button class="outline next">Next</button></div></div></div>
+</section>
+</template>
+<p class="hint">Copy rows skips headers. Paste into column A of a blank range formatted as Text to preserve leading zeros. Excel downloads include headers.</p>
+<footer>Processed in this browser only. Clear all removes both inputs and reports from the page.</footer>
+</main>
+</body>
+</html>
+
